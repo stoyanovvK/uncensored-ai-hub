@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Uncensored AI Atlas: every way to run AI on your own machine, by your own rules, and how the cloud AIs compare. 39 models, 13 runners and apps, 9 cloud AI policies, 0 curl | bash." width="100%">
+  <img src="assets/banner.png" alt="Uncensored AI Hub: every way to run AI on your own machine, by your own rules, and how the cloud AIs compare. 39 models, 13 runners and apps, 9 cloud AI policies, 0 curl | bash." width="100%">
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/license-MIT-555?style=flat-square" alt="MIT">
 </p>
 
-# Uncensored AI Atlas
+# Uncensored AI Hub
 
 **Your own AI, on your own machine, under your own rules. Nobody reads your chats, because nothing leaves.**
 
@@ -33,7 +33,7 @@ Everything about running "uncensored" AI in one place: which open models exist, 
 **Path A · let your AI agent do it.** Open Claude Code, Codex, Gemini CLI or another coding agent in a folder and say:
 
 ```text
-Clone github.com/stoyanovvK/uncensored-ai-atlas and set it up for me. Follow its AGENTS.md.
+Clone github.com/stoyanovvK/uncensored-ai-hub and set it up for me. Follow its AGENTS.md.
 ```
 
 It checks your hardware (read-only), asks what you want, recommends one model, and installs only from official sites, **asking before each step**. Using GrokBot? Paste the prompt from [GROKBOT.md](GROKBOT.md).
@@ -41,8 +41,8 @@ It checks your hardware (read-only), asks what you want, recommends one model, a
 **Path B · do it yourself.**
 
 ```bash
-git clone https://github.com/stoyanovvK/uncensored-ai-atlas
-cd uncensored-ai-atlas
+git clone https://github.com/stoyanovvK/uncensored-ai-hub
+cd uncensored-ai-hub
 python3 tools/check.py        # read-only: shows your budget and the models that fit
 ```
 
@@ -84,7 +84,7 @@ Sizes are the real Q4 files on Hugging Face (checked 2026-12-11). Add ~1.5 GB fo
 
 ---
 
-## 🗺 The atlas
+## 🗺 Everything in the hub
 
 | # | Guide | You'll learn |
 |---|---|---|

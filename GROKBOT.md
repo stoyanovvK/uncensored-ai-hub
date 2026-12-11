@@ -11,7 +11,7 @@ GrokBot is a great setup guide: it can read this repo, ask you the right questio
 
 ```text
 Help me set up a private AI model that runs offline on my own device.
-Use only github.com/stoyanovvK/uncensored-ai-atlas: follow its AGENTS.md exactly, including the red lines.
+Use only github.com/stoyanovvK/uncensored-ai-hub: follow its AGENTS.md exactly, including the red lines.
 
 Rules for you:
 - Ask me before every step that installs, downloads or changes anything. One step per question, with the source URL and size.

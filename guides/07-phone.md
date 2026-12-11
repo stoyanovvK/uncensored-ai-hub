@@ -37,7 +37,7 @@ I want to run an AI model offline on my phone with the free PocketPal AI app.
 My phone is: [model name]. Help me:
 1. Find its RAM from the official spec sheet, and tell me your source.
 2. Pick a model file under 45% of that RAM (iPhone) or 50% (Android) from this list:
-   https://github.com/stoyanovvK/uncensored-ai-atlas/blob/main/guides/03-models.md
+   https://github.com/stoyanovvK/uncensored-ai-hub/blob/main/guides/03-models.md
 3. Give me the exact Hugging Face repo and file name, then the 4 PocketPal steps.
 Don't guess numbers. If you can't verify something, say so.
 ```
