@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>uncensored-ai-atlas banner</title>
+<style>
+  :root {
+    --ink: #0d1614;
+    --ink-2: #13201d;
+    --paper: #efe6d2;
+    --paper-dim: #b9b19f;
+    --line: #2b4a42;
+    --line-hi: #3f6b5f;
+    --amber: #f0a64a;
+    --rust: #e0603a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 2560px; height: 1280px; background: var(--ink); overflow: hidden; }
+  body {
+    font-family: "Iowan Old Style", "Palatino", Georgia, serif;
+    color: var(--paper);
+    position: relative;
+  }
+  svg.map { position: absolute; inset: 0; }
+  .grid line { stroke: #1d2e2a; stroke-width: 1.5; }
+  .frame {
+    position: absolute; inset: 56px;
+    border: 2px solid #2a3c37;
+  }
+  .frame::after {
+    content: ""; position: absolute; inset: 10px; border: 1px solid #1f302b;
+  }
+  .ticks { position: absolute; font: 500 22px/1 "SF Mono", Menlo, monospace; color: #4f6a62; letter-spacing: 2px; }
+  .title-block { position: absolute; left: 170px; top: 250px; width: 1450px; }
+  .kicker {
+    font: 600 30px/1 "SF Mono", Menlo, monospace; letter-spacing: 8px; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 44px;
+  }
+  h1 {
+    font-weight: 400; font-size: 200px; line-height: 0.92; letter-spacing: -4px;
+  }
+  h1 em { font-style: italic; color: var(--amber); }
+  .tag {
+    margin-top: 54px; font-size: 52px; line-height: 1.25; color: var(--paper-dim); max-width: 1250px;
+  }
+  .tag b { color: var(--paper); font-weight: 400; }
+  .legend {
+    position: absolute; right: 150px; bottom: 150px; width: 760px;
+    background: rgba(13, 22, 20, 0.92); border: 2px solid #34504a; padding: 40px 46px 34px;
+  }
+  .legend h2 {
+    font: 600 24px/1 "SF Mono", Menlo, monospace; letter-spacing: 6px; color: #7d978f;
+    text-transform: uppercase; margin-bottom: 30px; padding-bottom: 22px; border-bottom: 1px solid #2a3c37;
+  }
+  .row { display: flex; align-items: baseline; gap: 26px; margin: 18px 0; }
+  .num { font-size: 76px; line-height: 1; min-width: 130px; text-align: right; color: var(--paper); }
+  .num.zero { color: var(--amber); }
+  .lbl { font: 500 30px/1.2 "SF Mono", Menlo, monospace; color: #a9b9b3; }
+  .pin {
+    position: absolute; left: 1760px; top: 300px; text-align: left;
+    font: 600 26px/1.35 "SF Mono", Menlo, monospace; color: var(--amber); letter-spacing: 2px;
+    background: rgba(13,22,20,0.88); padding: 12px 18px; margin-left: -6px;
+  }
+  .pin .dot {
+    position: absolute; left: -52px; top: 18px; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--rust); box-shadow: 0 0 0 10px rgba(224,96,58,0.18), 0 0 0 26px rgba(224,96,58,0.08);
+  }
+  .pin small { display: block; color: #7d978f; font-weight: 500; letter-spacing: 1px; }
+  .scale {
+    position: absolute; left: 170px; bottom: 150px; font: 500 22px/1 "SF Mono", Menlo, monospace; color: #5f7a72;
+    letter-spacing: 2px;
+  }
+  .scale .bar { display: flex; margin-bottom: 16px; }
+  .scale .bar i { width: 90px; height: 12px; border: 2px solid #5f7a72; }
+  .scale .bar i:nth-child(odd) { background: #5f7a72; }
+</style>
+</head>
+<body>
+<svg class="map" width="2560" height="1280" viewBox="0 0 2560 1280">
+  <g class="grid" id="grid"></g>
+  <g id="contours" fill="none"></g>
+</svg>
+
+<div class="frame"></div>
+<div class="ticks" style="left:80px; top:24px;">N 00°00′ · LOCALHOST</div>
+<div class="ticks" style="right:80px; bottom:20px;">SHEET 01 / ATLAS OF RUNNING AI YOURSELF · DEC 2026</div>
+
+<div class="title-block">
+  <div class="kicker">Open-weight · Local · Private</div>
+  <h1>Uncensored<br><em>AI Atlas</em></h1>
+  <p class="tag">Every way to run AI <b>on your own machine</b>, by your own rules, and how the cloud AIs compare.</p>
+</div>
+
+<div class="pin"><span class="dot"></span>YOU ARE HERE<small>127.0.0.1 · nothing leaves</small></div>
+
+<div class="legend">
+  <h2>Legend</h2>
+  <div class="row"><span class="num" id="n-models">00</span><span class="lbl">models, license each</span></div>
+  <div class="row"><span class="num" id="n-runners">00</span><span class="lbl">runners &amp; apps</span></div>
+  <div class="row"><span class="num" id="n-hosted">00</span><span class="lbl">cloud AI policies</span></div>
+  <div class="row"><span class="num zero">0</span><span class="lbl">curl | bash</span></div>
+</div>
+
+<div class="scale">
+  <div class="bar"><i></i><i></i><i></i><i></i><i></i></div>
+  4 GB · 8 GB · 16 GB · 32 GB · 64 GB+
+</div>
+
+<script>
+  // Numbers are filled from the URL hash: #models=40&runners=12&hosted=9
+  const q = new URLSearchParams(location.hash.slice(1));
+  for (const k of ["models", "runners", "hosted"]) if (q.get(k)) document.getElementById("n-" + k).textContent = q.get(k);
+
+  // Graticule
+  const grid = document.getElementById("grid");
+  for (let x = 160; x < 2560; x += 160) grid.insertAdjacentHTML("beforeend", `<line x1="${x}" y1="0" x2="${x}" y2="1280"/>`);
+  for (let y = 160; y < 1280; y += 160) grid.insertAdjacentHTML("beforeend", `<line x1="0" y1="${y}" x2="2560" y2="${y}"/>`);
+
+  // Deterministic contour lines around a few "peaks"
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const peaks = [
+    { x: 1880, y: 360, rings: 15, r0: 34, step: 30 },
+    { x: 2280, y: 1120, rings: 11, r0: 60, step: 42 },
+    { x: 360, y: 1210, rings: 9, r0: 70, step: 46 },
+    { x: 1250, y: 80, rings: 7, r0: 90, step: 50 },
+  ];
+  const g = document.getElementById("contours");
+  for (const p of peaks) {
+    const phase = [rnd() * 6.28, rnd() * 6.28, rnd() * 6.28];
+    for (let i = 0; i < p.rings; i++) {
+      const r = p.r0 + i * p.step;
+      let d = "";
+      const n = 180;
+      for (let k = 0; k <= n; k++) {
+        const a = (k / n) * Math.PI * 2;
+        const wob = 1 + 0.16 * Math.sin(3 * a + phase[0] + i * 0.18) + 0.09 * Math.sin(5 * a + phase[1] - i * 0.11)
+          + 0.05 * Math.sin(9 * a + phase[2]);
+        const x = p.x + Math.cos(a) * r * wob * 1.25;
+        const y = p.y + Math.sin(a) * r * wob * 0.85;
+        d += (k ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+      }
+      const major = i % 5 === 4;
+      g.insertAdjacentHTML("beforeend",
+        `<path d="${d}Z" stroke="${major ? "#335a50" : "#1f3732"}" stroke-width="${major ? 3 : 2}"/>`);
+    }
+  }
+</script>
+</body>
+</html>
